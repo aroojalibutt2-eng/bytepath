@@ -48,7 +48,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
         email: newUser.email,
         points: newUser.points,
         completedQuizzes: newUser.completedQuizzes,
-        streakDays: newUser.streakDays,
       },
     });
   } catch (error) {
@@ -91,7 +90,6 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         email: user.email,
         points: user.points,
         completedQuizzes: user.completedQuizzes,
-        streakDays: user.streakDays,
       },
     });
   } catch (error) {
