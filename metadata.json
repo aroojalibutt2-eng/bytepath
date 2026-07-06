@@ -1,0 +1,6 @@
+{
+  "name": "BytePath",
+  "description": "An interactive digital coding journey learning platform with interactive IDE, quizzes, and AI tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

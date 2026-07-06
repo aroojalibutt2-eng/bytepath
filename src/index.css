@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@theme {
+  --color-background: #0D1117;
+  --color-surface: #161B22;
+  --color-surface-dim: #10141A;
+  --color-surface-bright: #21262D;
+  --color-surface-container-lowest: #090C10;
+  --color-surface-container-low: #10141A;
+  --color-surface-container: #161B22;
+  --color-surface-container-high: #1C2128;
+  --color-surface-container-highest: #262C34;
+  --color-on-surface: #F5F5F0;
+  --color-on-surface-variant: #9A9A94;
+  --color-inverse-surface: #F5F5F0;
+  --color-inverse-on-surface: #1C2128;
+  --color-outline: #4B5158;
+  --color-outline-variant: #2A2F37;
+
+  /* Primary: teal */
+  --color-primary: #14B8A6;
+  --color-on-primary: #04342C;
+  --color-primary-container: #0F6E56;
+  --color-on-primary-container: #E1F5EE;
+
+  /* Secondary: warm golden-amber
+     Fixed variants now stay within the amber family instead of
+     jumping to cyan, so any component using -fixed/-fixed-dim
+     still reads as part of the same secondary color story. */
+  --color-secondary: #F59E0B;
+  --color-on-secondary: #431407;
+  --color-secondary-container: #FBBF24;
+  --color-on-secondary-container: #451A03;
+  --color-secondary-fixed-dim: #D97706;
+  --color-secondary-fixed: #FCD34D;
+
+  --font-sans: "Inter", sans-serif;
+  --font-headline: "Montserrat", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  --animate-pulse-glow: pulse-glow 3s infinite ease-in-out;
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+}
+
+/* Custom scrollbars and styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2F37;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #14B8A6;
+}
+
+body {
+  background-color: #0D1117;
+  color: #F5F5F0;
+  font-family: var(--font-sans);
+}
+
+.circuit-lines {
+  background-image: radial-gradient(circle at 2px 2px, #2A2F37 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.glass-panel {
+  backdrop-filter: blur(16px);
+  background: rgba(22, 27, 34, 0.7);
+  border: 1px solid #2A2F37;
+}
+
+.correct-glow {
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+}
+
+.path-node-active {
+  box-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+}
