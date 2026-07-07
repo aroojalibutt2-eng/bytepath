@@ -22,6 +22,7 @@ export default function InteractiveIDE({
   expectedOutput,
   onCodeSuccess
 }: InteractiveIDEProps) {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [code, setCode] = useState(initialCode);
   const [terminalOutput, setTerminalOutput] = useState<string>("");
   const [isRunning, setIsRunning] = useState(false);

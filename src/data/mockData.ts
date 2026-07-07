@@ -4,6 +4,7 @@
  */
 
 import { Course, Lesson, QuizQuestion, StudyGroup, Badge, StudentProfile } from "../types";
+const API_URL = import.meta.env.VITE_API_URL;
 
 // FIXED CODE FOR mockData.ts (Line 9 se 17 tak change karein):
 export const initialStudentProfile: StudentProfile = {

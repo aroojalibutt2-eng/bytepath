@@ -29,9 +29,9 @@ interface HomeProps {
   isAuthenticated: boolean;
   onLogout: () => void;
 }
+const API_URL = import.meta.env.VITE_API_URL;
 export default function Home({ profile, courses = coursesList, isAuthenticated, onLogout }: HomeProps) {
   const navigate = useNavigate();
-
   const handleLogout = () => {
     onLogout();
     navigate("/");
@@ -237,7 +237,6 @@ return (
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {courses.map((course) => {
               const isActive = course.status === "active";

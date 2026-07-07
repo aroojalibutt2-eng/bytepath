@@ -5,6 +5,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Bot, Send, Lightbulb, Sparkles, ChevronRight } from "lucide-react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 interface Message {
   sender: "user" | "bot";
@@ -53,7 +54,7 @@ export default function AITutorPanel({ lessonTitle, quizHint, embedded = false }
 
     try {
       // Backend api ko hit kar rahe hain
-      const response = await fetch("http://localhost:5000/api/ai/chat", {
+      const response = await fetch(`${API_URL}/api/ai/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

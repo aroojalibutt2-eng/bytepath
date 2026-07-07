@@ -17,6 +17,7 @@ interface AuthContextProps {
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!localStorage.getItem('bytepath_token'));
@@ -75,7 +76,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (isAuthenticated && storedToken) {
         try {
           // Live fallback check with database server configuration
-          const response = await fetch("http://localhost:5000/api/progress", {
+          const response = await fetch(`${API_URL}/api/ai/chat`, {
             headers: {
               Authorization: `Bearer ${storedToken}`,
             },

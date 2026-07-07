@@ -16,7 +16,7 @@ interface QuizPageProps {
   onUpdatePoints: (points: number) => void;
   onSyncProgress: (data: { points?: number; streakDays?: number; completedQuizzes?: number }) => void;
 }
-
+const API_URL = import.meta.env.VITE_API_URL;
 export default function QuizPage({ profile, isAuthenticated, onUpdatePoints, onSyncProgress }: QuizPageProps) {
   const navigate = useNavigate();
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -51,7 +51,7 @@ export default function QuizPage({ profile, isAuthenticated, onUpdatePoints, onS
       if (!token) return;
 
       try {
-        const response = await fetch("http://localhost:5000/api/progress/complete-quiz", {
+        const response = await fetch(`${API_URL}/api/ai/chat`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

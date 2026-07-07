@@ -10,7 +10,7 @@ import { Mail, Lock, AlertCircle, ArrowRight, Chrome, Github, ShieldCheck, User 
 interface AuthProps {
   onLoginSuccess: () => void;
 }
-
+const API_URL = import.meta.env.VITE_API_URL;
 export default function Auth({ onLoginSuccess }: AuthProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -65,7 +65,7 @@ export default function Auth({ onLoginSuccess }: AuthProps) {
       const endpoint = tab === "signup" ? "signup" : "login";
       const payload = tab === "signup" ? { name, email, password } : { email, password };
 
-      const response = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+      const response = await fetch(`${API_URL}/api/ai/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

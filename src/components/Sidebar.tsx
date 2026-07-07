@@ -6,6 +6,7 @@
 import React from "react";
 import { CheckCircle, Circle, Award, BookOpen, Lock } from "lucide-react";
 import { Lesson } from "../types";
+const API_URL = import.meta.env.VITE_API_URL;
 
 interface SidebarProps {
   lessons: Lesson[];

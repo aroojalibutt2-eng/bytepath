@@ -5,7 +5,6 @@
 
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios"; // API hit karne ke liye axios import kiya
 import { 
   CheckCircle, 
   Play, 
@@ -22,7 +21,7 @@ interface DashboardProps {
   profile: StudentProfile;
   isAuthenticated: boolean;
 }
-
+const API_URL = import.meta.env.VITE_API_URL;
 export default function Dashboard({ profile: initialProfile, isAuthenticated }: DashboardProps) {
   const navigate = useNavigate();
   
@@ -35,17 +34,23 @@ export default function Dashboard({ profile: initialProfile, isAuthenticated }: 
     const fetchLiveProgress = async () => {
       try {
         const token = localStorage.getItem("bytepath_token"); 
-        const response = await axios.get("http://localhost:5000/api/progress", {
+
+        // NOTE: confirm this endpoint matches your backend's actual progress route
+        const response = await fetch(`${API_URL}/api/progress`, {
           headers: { Authorization: `Bearer ${token}` }
         });
-        
-        if (response.data) {
+
+        if (response.ok) {
+          const data = await response.json();
+
           // MongoDB ka data live state mein mapped kiya
           setLiveProfile(prev => ({
             ...prev,
-            completedQuizzes: response.data.completedQuizIds?.length || 0,
-            points: response.data.points || response.data.completedLessonIds?.length * 50 || 0,
+            completedQuizzes: data.completedQuizIds?.length || 0,
+            points: data.points || data.completedLessonIds?.length * 50 || 0,
           }));
+        } else {
+          console.error("Failed to fetch progress, status:", response.status);
         }
       } catch (error) {
         console.error("Error fetching database profile progress:", error);

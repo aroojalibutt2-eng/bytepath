@@ -31,7 +31,7 @@ interface LessonPageProps {
   onUpdatePoints: (points: number) => void;
   onSyncProgress: (data: { points?: number; streakDays?: number; completedQuizzes?: number }) => void;
 }
-
+const API_URL = import.meta.env.VITE_API_URL;
 export default function LessonPage({ profile, isAuthenticated, onUpdatePoints, onSyncProgress }: LessonPageProps) {
   const navigate = useNavigate();
   const [lessons] = useState<Lesson[]>(lessonsList);
@@ -56,7 +56,7 @@ export default function LessonPage({ profile, isAuthenticated, onUpdatePoints, o
       if (isAuthenticated) {
         try {
           const token = localStorage.getItem("bytepath_token");
-          const response = await fetch("http://localhost:5000/api/progress", {
+          const response = await fetch(`${API_URL}/api/ai/chat`, {
             headers: {
               Authorization: `Bearer ${token}`,
             },
@@ -129,7 +129,7 @@ export default function LessonPage({ profile, isAuthenticated, onUpdatePoints, o
       if (isAuthenticated) {
         try {
           const token = localStorage.getItem("bytepath_token");
-          const response = await fetch("http://localhost:5000/api/progress/complete-lesson", {
+          const response = await fetch(`${API_URL}/api/ai/chat`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
